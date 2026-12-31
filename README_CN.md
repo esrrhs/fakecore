@@ -15,7 +15,7 @@
 
 **java-game-core** 是用于搭建棋牌类游戏服务器的 Java 库。提供 TCP / WebSocket 网络（推荐 Netty）、JSON 配置、文件工具、MySQL（HikariCP）与 Redis、编解码，以及可插件化的牌桌/房间模型。
 
-当前版本：**1.2.0**（需要 **Java 17**；CI 使用 JDK 17 Temurin）。
+当前版本：**2.0.0**（需要 **Java 17**；CI 使用 JDK 17 Temurin）。
 
 完整说明以英文 [README.md](README.md) 为准；本文为中文对照。
 
@@ -38,14 +38,14 @@
 <dependency>
     <groupId>com.github.esrrhs</groupId>
     <artifactId>java-game-core</artifactId>
-    <version>1.2.0</version>
+    <version>2.0.0</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```groovy
-implementation 'com.github.esrrhs:java-game-core:1.2.0'
+implementation 'com.github.esrrhs:java-game-core:2.0.0'
 ```
 
 ## 构建、测试与覆盖率
@@ -166,6 +166,11 @@ public class MyGame implements GamePlugin {
 - **Netty 4.1 → 4.2.20.Final**、**logback 1.3 → 1.6.6**、**mysql-connector-j 8.4 → 26.10.0**；HikariCP 保持 7.1.0。
 - 插件刷新：Surefire 3.6.1、resources 3.5.0、central-publishing 0.12.0。Actions 已在 checkout@v7 / setup-java@v6 / upload-artifact@v7；Maven Wrapper 仍为 Apache Maven 3.10.0。
 - `fakescript-java` 仍为 **1.0.16**（Maven Central 无更新）。
+
+### 1.2.0 → 2.0.0
+
+- **不兼容的改名：** `fakecore` 更名为 `java-game-core`。Maven 依赖由 `com.github.esrrhs:fakecore` 改为 `com.github.esrrhs:java-game-core`，import 由 `com.github.esrrhs.fakecore` 改为 `com.github.esrrhs.javagamecore`。
+- Redis 配置现使用 `java-game-core.redis.config` / `JAVA_GAME_CORE_REDIS_CONFIG`；牌桌分片数现使用 `java-game-core.table.stripes`。
 
 ## 发布
 

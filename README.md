@@ -15,7 +15,7 @@ Card/board game server framework with networking, config, storage, and pluggable
 
 **java-game-core** is a Java library for building card and board game servers. It provides TCP and WebSocket networking (Netty preferred), JSON config loading, file helpers, MySQL (HikariCP) and Redis access, codecs, and a pluggable table/room model.
 
-Current release: **1.2.0** (requires **Java 17**; CI builds with JDK 17 Temurin).
+Current release: **2.0.0** (requires **Java 17**; CI builds with JDK 17 Temurin).
 
 ## Modules
 
@@ -36,14 +36,14 @@ Current release: **1.2.0** (requires **Java 17**; CI builds with JDK 17 Temurin)
 <dependency>
     <groupId>com.github.esrrhs</groupId>
     <artifactId>java-game-core</artifactId>
-    <version>1.2.0</version>
+    <version>2.0.0</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```groovy
-implementation 'com.github.esrrhs:java-game-core:1.2.0'
+implementation 'com.github.esrrhs:java-game-core:2.0.0'
 ```
 
 ## Build, test, and coverage
@@ -169,6 +169,11 @@ public class MyGame implements GamePlugin {
 - **Netty 4.1.x → 4.2.20.Final**, **logback 1.3 → 1.6.6**, **mysql-connector-j 8.4 → 26.10.0**, HikariCP stays on 7.1.0.
 - Plugin / tooling refresh: Surefire 3.6.1, resources 3.5.0, central-publishing 0.12.0. GitHub Actions already on checkout@v7 / setup-java@v6 / upload-artifact@v7; Maven Wrapper remains Apache Maven 3.10.0.
 - `fakescript-java` left at **1.0.16** (no newer release on Maven Central).
+
+### 1.2.0 → 2.0.0
+
+- **Breaking rename:** `fakecore` is now `java-game-core`. Change the Maven dependency from `com.github.esrrhs:fakecore` to `com.github.esrrhs:java-game-core` and update imports from `com.github.esrrhs.fakecore` to `com.github.esrrhs.javagamecore`.
+- Redis configuration now uses `java-game-core.redis.config` / `JAVA_GAME_CORE_REDIS_CONFIG`; table stripe count uses `java-game-core.table.stripes`.
 
 ## Publishing
 
