@@ -5,10 +5,10 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.github.esrrhs</groupId>
-    <artifactId>fakecore-demo-table</artifactId>
+    <artifactId>java-game-core-demo-table</artifactId>
     <version>1.2.0</version>
     <packaging>jar</packaging>
-    <name>fakecore-demo-table</name>
+    <name>java-game-core-demo-table</name>
     <description>Minimal GamePlugin + table state machine demo (no Redis/MySQL required).</description>
 
     <properties>
@@ -20,7 +20,7 @@
     <dependencies>
         <dependency>
             <groupId>com.github.esrrhs</groupId>
-            <artifactId>fakecore</artifactId>
+            <artifactId>java-game-core</artifactId>
             <version>1.2.0</version>
         </dependency>
     </dependencies>
@@ -37,7 +37,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.8.0</version>
                 <configuration>
-                    <mainClass>com.github.esrrhs.fakecore.examples.DemoTableMain</mainClass>
+                    <mainClass>com.github.esrrhs.javagamecore.examples.DemoTableMain</mainClass>
                 </configuration>
             </plugin>
         </plugins>

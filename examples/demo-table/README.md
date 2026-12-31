@@ -1,4 +1,4 @@
-# fakecore demo-table
+# java-game-core demo-table
 
 Minimal runnable example: a fake `GamePlugin` that registers WAIT / PLAY / END / exception states and drives transitions with a message + timer. **No Redis or MySQL required.**
 

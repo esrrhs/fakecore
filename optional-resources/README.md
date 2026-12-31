@@ -1,6 +1,6 @@
 # Optional resources
 
-`GeoLite2-Country.mmdb` is **not** packaged in the default fakecore jar (keeps the artifact small and license-clear).
+`GeoLite2-Country.mmdb` is **not** packaged in the default java-game-core jar (keeps the artifact small and license-clear).
 
 To enable GeoIP lookups:
 

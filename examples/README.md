@@ -1,4 +1,4 @@
-# fakecore examples
+# java-game-core examples
 
 | Example | Description |
 |---------|-------------|

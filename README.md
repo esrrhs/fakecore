@@ -1,9 +1,9 @@
-# fakecore
+# java-game-core
 
-[![License](https://img.shields.io/github/license/esrrhs/fakecore)](https://github.com/esrrhs/fakecore)
-[![Language](https://img.shields.io/github/languages/top/esrrhs/fakecore)](https://github.com/esrrhs/fakecore)
-[![Maven Central](https://img.shields.io/maven-central/v/com.github.esrrhs/fakecore)](https://central.sonatype.com/artifact/com.github.esrrhs/fakecore)
-[![Build Status](https://github.com/esrrhs/fakecore/actions/workflows/maven.yml/badge.svg?branch=master)](https://github.com/esrrhs/fakecore/actions)
+[![License](https://img.shields.io/github/license/esrrhs/java-game-core)](https://github.com/esrrhs/java-game-core)
+[![Language](https://img.shields.io/github/languages/top/esrrhs/java-game-core)](https://github.com/esrrhs/java-game-core)
+[![Maven Central](https://img.shields.io/maven-central/v/com.github.esrrhs/java-game-core)](https://central.sonatype.com/artifact/com.github.esrrhs/java-game-core)
+[![Build Status](https://github.com/esrrhs/java-game-core/actions/workflows/maven.yml/badge.svg?branch=master)](https://github.com/esrrhs/java-game-core/actions)
 
 Card/board game server framework with networking, config, storage, and pluggable table management.
 
@@ -13,7 +13,7 @@ Card/board game server framework with networking, config, storage, and pluggable
 
 ## Overview
 
-**fakecore** is a Java library for building card and board game servers. It provides TCP and WebSocket networking (Netty preferred), JSON config loading, file helpers, MySQL (HikariCP) and Redis access, codecs, and a pluggable table/room model.
+**java-game-core** is a Java library for building card and board game servers. It provides TCP and WebSocket networking (Netty preferred), JSON config loading, file helpers, MySQL (HikariCP) and Redis access, codecs, and a pluggable table/room model.
 
 Current release: **1.2.0** (requires **Java 17**; CI builds with JDK 17 Temurin).
 
@@ -35,7 +35,7 @@ Current release: **1.2.0** (requires **Java 17**; CI builds with JDK 17 Temurin)
 ```xml
 <dependency>
     <groupId>com.github.esrrhs</groupId>
-    <artifactId>fakecore</artifactId>
+    <artifactId>java-game-core</artifactId>
     <version>1.2.0</version>
 </dependency>
 ```
@@ -43,7 +43,7 @@ Current release: **1.2.0** (requires **Java 17**; CI builds with JDK 17 Temurin)
 ### Gradle
 
 ```groovy
-implementation 'com.github.esrrhs:fakecore:1.2.0'
+implementation 'com.github.esrrhs:java-game-core:1.2.0'
 ```
 
 ## Build, test, and coverage
@@ -63,7 +63,7 @@ implementation 'com.github.esrrhs:fakecore:1.2.0'
 - How temporary services are started:
   1. **Testcontainers** when Docker is available (`mysql:8.0.43`, `redis:7.4-alpine`). This is what GitHub Actions uses.
   2. Otherwise, official `mysqld` / `redis-server` processes bound only to `127.0.0.1` on freshly allocated ports, with unique data directories. Existing services on `3306` / `6379` are never used.
-- Process-fallback binaries (optional, only when Docker is absent): set `FAKECORE_IT_MYSQL_BASEDIR` (MySQL generic Linux basedir containing `bin/mysqld`), `FAKECORE_IT_REDIS_SERVER`, and if needed `FAKECORE_IT_LIBAIO_DIR`. The helper also looks under `target/it-deps/`, `~/.cache/fakecore-it/`, `/tmp/fakecore-it-deps/`, and already-extracted official tarballs one level under `/tmp` (executables only). Flags: `-Dfakecore.it.forceDocker=true` or `-Dfakecore.it.forceProcess=true`.
+- Process-fallback binaries (optional, only when Docker is absent): set `JAVA_GAME_CORE_IT_MYSQL_BASEDIR` (MySQL generic Linux basedir containing `bin/mysqld`), `JAVA_GAME_CORE_IT_REDIS_SERVER`, and if needed `JAVA_GAME_CORE_IT_LIBAIO_DIR`. The helper also looks under `target/it-deps/`, `~/.cache/java-game-core-it/`, `/tmp/java-game-core-it-deps/`, and already-extracted official tarballs one level under `/tmp` (executables only). Flags: `-Djava-game-core.it.forceDocker=true` or `-Djava-game-core.it.forceProcess=true`.
 - Coverage: **JaCoCo** unit report at `target/site/jacoco/` after `test`; combined unit+IT report at `target/site/jacoco-merged/` after `verify` (soft LINE floor **45%** in `pom.xml`, applied to unit tests)
 - Demo (no Redis/MySQL): [`examples/demo-table`](examples/demo-table)
 
@@ -83,7 +83,7 @@ Dependabot watches Maven and GitHub Actions. Publishing to Maven Central is [`.g
 
 ### redis.json
 
-Default path: `./bin/config/redis.json`. Override with system property `fakecore.redis.config`, env `FAKECORE_REDIS_CONFIG`, ArgsMgr key `redisConfig`, or `RedisMgr.init("/path/to/redis.json")`.
+Default path: `./bin/config/redis.json`. Override with system property `java-game-core.redis.config`, env `JAVA_GAME_CORE_REDIS_CONFIG`, ArgsMgr key `redisConfig`, or `RedisMgr.init("/path/to/redis.json")`.
 
 ```json
 {

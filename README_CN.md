@@ -1,9 +1,9 @@
-# fakecore
+# java-game-core
 
-[![License](https://img.shields.io/github/license/esrrhs/fakecore)](https://github.com/esrrhs/fakecore)
-[![Language](https://img.shields.io/github/languages/top/esrrhs/fakecore)](https://github.com/esrrhs/fakecore)
-[![Maven Central](https://img.shields.io/maven-central/v/com.github.esrrhs/fakecore)](https://central.sonatype.com/artifact/com.github.esrrhs/fakecore)
-[![Build Status](https://github.com/esrrhs/fakecore/actions/workflows/maven.yml/badge.svg?branch=master)](https://github.com/esrrhs/fakecore/actions)
+[![License](https://img.shields.io/github/license/esrrhs/java-game-core)](https://github.com/esrrhs/java-game-core)
+[![Language](https://img.shields.io/github/languages/top/esrrhs/java-game-core)](https://github.com/esrrhs/java-game-core)
+[![Maven Central](https://img.shields.io/maven-central/v/com.github.esrrhs/java-game-core)](https://central.sonatype.com/artifact/com.github.esrrhs/java-game-core)
+[![Build Status](https://github.com/esrrhs/java-game-core/actions/workflows/maven.yml/badge.svg?branch=master)](https://github.com/esrrhs/java-game-core/actions)
 
 棋牌游戏服务器框架：网络、配置、存储与插件化牌桌管理。
 
@@ -13,7 +13,7 @@
 
 ## 简介
 
-**fakecore** 是用于搭建棋牌类游戏服务器的 Java 库。提供 TCP / WebSocket 网络（推荐 Netty）、JSON 配置、文件工具、MySQL（HikariCP）与 Redis、编解码，以及可插件化的牌桌/房间模型。
+**java-game-core** 是用于搭建棋牌类游戏服务器的 Java 库。提供 TCP / WebSocket 网络（推荐 Netty）、JSON 配置、文件工具、MySQL（HikariCP）与 Redis、编解码，以及可插件化的牌桌/房间模型。
 
 当前版本：**1.2.0**（需要 **Java 17**；CI 使用 JDK 17 Temurin）。
 
@@ -37,7 +37,7 @@
 ```xml
 <dependency>
     <groupId>com.github.esrrhs</groupId>
-    <artifactId>fakecore</artifactId>
+    <artifactId>java-game-core</artifactId>
     <version>1.2.0</version>
 </dependency>
 ```
@@ -45,7 +45,7 @@
 ### Gradle
 
 ```groovy
-implementation 'com.github.esrrhs:fakecore:1.2.0'
+implementation 'com.github.esrrhs:java-game-core:1.2.0'
 ```
 
 ## 构建、测试与覆盖率
@@ -65,7 +65,7 @@ implementation 'com.github.esrrhs:fakecore:1.2.0'
 - 临时服务启动顺序：
   1. 有 Docker 时使用 **Testcontainers**（`mysql:8.0.43`、`redis:7.4-alpine`）。GitHub Actions 走这条路径。
   2. 否则启动官方 `mysqld` / `redis-server` 进程，只绑定 `127.0.0.1` 和新分配的端口，使用独立数据目录。不会接入已有的 `3306` / `6379` 服务。
-- 无 Docker 时的进程回退（可选）：设置 `FAKECORE_IT_MYSQL_BASEDIR`（含 `bin/mysqld` 的官方 MySQL generic Linux 目录）、`FAKECORE_IT_REDIS_SERVER`，如有需要再设 `FAKECORE_IT_LIBAIO_DIR`。辅助类也会在 `target/it-deps/`、`~/.cache/fakecore-it/`、`/tmp/fakecore-it-deps/` 以及 `/tmp` 下一层已解压的官方包中查找可执行文件（只使用二进制，不使用其数据目录）。可用 `-Dfakecore.it.forceDocker=true` 或 `-Dfakecore.it.forceProcess=true` 强制路径。
+- 无 Docker 时的进程回退（可选）：设置 `JAVA_GAME_CORE_IT_MYSQL_BASEDIR`（含 `bin/mysqld` 的官方 MySQL generic Linux 目录）、`JAVA_GAME_CORE_IT_REDIS_SERVER`，如有需要再设 `JAVA_GAME_CORE_IT_LIBAIO_DIR`。辅助类也会在 `target/it-deps/`、`~/.cache/java-game-core-it/`、`/tmp/java-game-core-it-deps/` 以及 `/tmp` 下一层已解压的官方包中查找可执行文件（只使用二进制，不使用其数据目录）。可用 `-Djava-game-core.it.forceDocker=true` 或 `-Djava-game-core.it.forceProcess=true` 强制路径。
 - 覆盖率：**JaCoCo**，`test` 后单元报告在 `target/site/jacoco/`；`verify` 后单元+集成合并报告在 `target/site/jacoco-merged/`（`pom.xml` 中 LINE 软门槛 **45%**，应用于单元测试）
 - 示例（无需 Redis/MySQL）：[`examples/demo-table`](examples/demo-table)
 
@@ -85,7 +85,7 @@ Dependabot 跟踪 Maven 与 GitHub Actions。发布见 [`.github/workflows/publi
 
 ### redis.json
 
-默认路径：`./bin/config/redis.json`。可用系统属性 `fakecore.redis.config`、环境变量 `FAKECORE_REDIS_CONFIG`、ArgsMgr 的 `redisConfig`，或 `RedisMgr.init(path)` 覆盖。
+默认路径：`./bin/config/redis.json`。可用系统属性 `java-game-core.redis.config`、环境变量 `JAVA_GAME_CORE_REDIS_CONFIG`、ArgsMgr 的 `redisConfig`，或 `RedisMgr.init(path)` 覆盖。
 
 ```json
 {
